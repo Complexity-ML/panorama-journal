@@ -82,6 +82,7 @@ fun JournalStage() {
                         index != null -> EntryView(
                             entry = list[index],
                             position = "${index + 1} / ${list.size}",
+                            onPrevious = { openEntry((index - 1 + list.size) % list.size) },
                             onNext = { openEntry((index + 1) % list.size) },
                             onBack = ::backToRoom,
                         )
@@ -119,14 +120,21 @@ fun JournalStage() {
 }
 
 @Composable
-private fun EntryView(entry: Entry, position: String, onNext: () -> Unit, onBack: () -> Unit) {
+private fun EntryView(
+    entry: Entry,
+    position: String,
+    onPrevious: () -> Unit,
+    onNext: () -> Unit,
+    onBack: () -> Unit,
+) {
     Text(entry.title, style = PicoTheme.typography.titleLarge)
     Text("${entry.date}  ·  $position", style = PicoTheme.typography.bodySmall)
     Text(entry.note, style = PicoTheme.typography.bodyLarge)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(onClick = onPrevious) { Text("Previous") }
         Button(onClick = onNext) { Text("Next place") }
-        Button(onClick = onBack) { Text("Back to the room") }
     }
+    Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Back to the room") }
 }
 
 @Composable

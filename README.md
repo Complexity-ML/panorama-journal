@@ -2,7 +2,7 @@
 
 A spatial travel journal for PICO, native Kotlin on the PICO Spatial SDK 6.3.4.
 
-Your places float in a panel in your room. Pick one and its 360° panorama wraps around you, with the note you wrote there. "Next place" walks through the journal, "Back to the room" fades the panorama out.
+Your places float in a panel in your room. Pick one and its 360° panorama wraps around you, with the note you wrote there. "Previous" and "Next place" walk through the journal, "Back to the room" fades the panorama out.
 
 Work in progress, tested on the PICO emulator 6.3.1.
 
@@ -10,7 +10,7 @@ Work in progress, tested on the PICO emulator 6.3.1.
 
 - Journal panel listing places, newest first (`assets/journal.json`)
 - 360° panorama sphere with fade in and out (`PanoramaSphere`)
-- Note view with next place and back to the room
+- Note view with previous and next place, and back to the room
 - Unit test for the journal parser
 
 ## Next
