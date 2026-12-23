@@ -33,3 +33,13 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 The four sample panoramas in `app/src/main/assets/panoramas/` are AI-generated (Google Gemini) and do not show real places. They are already prepared for the PICO sphere mesh (transposed and shifted a quarter turn).
 
 Built with Claude Code and the PICO CLI.
+
+## Add your own panoramas
+
+Put equirectangular images (2:1) in a folder, then run:
+
+```
+python3 tools/prepare_panoramas.py <folder>
+```
+
+Each image becomes `app/src/main/assets/panoramas/<name>.jpg`; add a matching entry with the same `id` in `assets/journal.json`.
